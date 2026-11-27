@@ -26,6 +26,7 @@ namespace Dfe.Complete.Models
         public TaskListStatus DeedOfTerminationForTheMasterFundingAgreement { get; set; }
         public TaskListStatus DeedOfTerminationForChurchSupplementalAreement { get; set; }
         public TaskListStatus CommercialTransferAgreement { get; set; }
+        public TaskListStatus PrivateFinanceInitiative { get; set; }
         public TaskListStatus ClosureOrTransferDeclaration { get; set; }
         public TaskListStatus ConfirmBankDetailsChangingForGeneralAnnualGrantPayment { get; set; }
         public TaskListStatus ConfirmIncomingTrustHasCompletedAllActions { get; set; }
@@ -59,6 +60,7 @@ namespace Dfe.Complete.Models
                 DeedOfTerminationForTheMasterFundingAgreement = DeedOfTerminationForTheMasterFundingAgreementTaskStatus(taskData),
                 DeedOfTerminationForChurchSupplementalAreement = DeedOfTerminationForChurchSupplementalAreementTaskStatus(taskData),
                 CommercialTransferAgreement = CommercialTransferAgreementTaskStatus(taskData),
+                PrivateFinanceInitiative = PrivateFinanceInitiativeTaskStatus(taskData),
                 ClosureOrTransferDeclaration = ClosureOrTransferDeclarationTaskStatus(taskData),
                 ConfirmBankDetailsChangingForGeneralAnnualGrantPayment = ConfirmBankDetailsChangingForGeneralAnnualGrantPaymentTaskStatus(taskData),
                 ConfirmIncomingTrustHasCompletedAllActions = ConfirmIncomingTrustHasCompletedAllActionsTaskStatus(taskData),
@@ -219,6 +221,39 @@ namespace Dfe.Complete.Models
                taskData.CommercialTransferAgreementQuestionsReceived == true &&
                taskData.CommercialTransferAgreementSaveConfirmationEmails == true)
                ? TaskListStatus.Completed : TaskListStatus.InProgress;
+        }
+
+        private static TaskListStatus PrivateFinanceInitiativeTaskStatus(TransferTaskDataDto taskData)
+        {
+            if ((taskData.PrivateFinanceInitiativeNotApplicable is null or false) &&
+                !taskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted.HasValue &&
+                !taskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted.HasValue &&
+                (taskData.PrivateFinanceInitiativeReceived is null or false) &&
+                (taskData.PrivateFinanceInitiativeCleared is null or false) &&
+                (taskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder is null or false) &&
+                (taskData.PrivateFinanceInitiativeSignedByAllStakeholders is null or false) &&
+                (taskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder is null or false))
+            {
+                return TaskListStatus.NotStarted;
+            }
+
+            if (taskData.PrivateFinanceInitiativeNotApplicable == true)
+            {
+                return TaskListStatus.NotApplicable;
+            }
+
+            return taskData is
+            {
+                PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted: true or false,
+                PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted: true or false,
+                PrivateFinanceInitiativeReceived: true,
+                PrivateFinanceInitiativeCleared: true,
+                PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder: true,
+                PrivateFinanceInitiativeSignedByAllStakeholders: true,
+                PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder: true
+            }
+                ? TaskListStatus.Completed
+                : TaskListStatus.InProgress;
         }
 
         private static TaskListStatus DeedOfTerminationForChurchSupplementalAreementTaskStatus(TransferTaskDataDto taskData)

@@ -1284,7 +1284,7 @@ namespace Dfe.Complete.Client.Contracts
         System.Threading.Tasks.Task UpdateLAConfirmsPayrollDeadlineTaskAsync(UpdateLAConfirmsPayrollDeadlineTaskCommand request, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
-        /// Update the private finance initiative task for conversion project.
+        /// Update the private finance initiative task for conversion or transfer project.
         /// </summary>
         /// <param name="request">The update command.</param>
         /// <returns>Private finance initiative task updated successfully.</returns>
@@ -1293,7 +1293,7 @@ namespace Dfe.Complete.Client.Contracts
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
-        /// Update the private finance initiative task for conversion project.
+        /// Update the private finance initiative task for conversion or transfer project.
         /// </summary>
         /// <param name="request">The update command.</param>
         /// <returns>Private finance initiative task updated successfully.</returns>
@@ -5967,6 +5967,33 @@ namespace Dfe.Complete.Client.Contracts
         [Newtonsoft.Json.JsonProperty("commercialTransferAgreementQuestionsChecked", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public bool? CommercialTransferAgreementQuestionsChecked { get; set; } = default!;
 
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeNotApplicable", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeNotApplicable { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeMasterFundingAgreementPfiClausesInserted", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeReceived", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeReceived { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeDocumentsSentToSOPUForClearance", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeDocumentsSentToSOPUForClearance { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeCleared", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeCleared { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeDraftSavedInTrustSharepointFolder", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeSignedByAllStakeholders", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeSignedByAllStakeholders { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("privateFinanceInitiativeFinalVersionSavedInSharepointFolder", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public bool? PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder { get; set; } = default!;
+
         public string ToJson()
         {
 
@@ -7066,6 +7093,10 @@ namespace Dfe.Complete.Client.Contracts
 
         [Newtonsoft.Json.JsonProperty("taskDataId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public TaskDataId? TaskDataId { get; set; } = default!;
+
+        [Newtonsoft.Json.JsonProperty("projectType", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        public ProjectType? ProjectType { get; set; } = default!;
 
         [Newtonsoft.Json.JsonProperty("notApplicable", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public bool? NotApplicable { get; set; } = default!;

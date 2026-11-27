@@ -225,5 +225,23 @@ namespace Dfe.Complete.Application.Projects.Models
         public bool? CommercialTransferAgreementQuestionsReceived { get; set; }
 
         public bool? CommercialTransferAgreementQuestionsChecked { get; set; }
+
+        public bool? PrivateFinanceInitiativeNotApplicable { get; set; }
+
+        public bool? PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted { get; set; }
+
+        public bool? PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted { get; set; }
+
+        public bool? PrivateFinanceInitiativeReceived { get; set; }
+
+        public bool? PrivateFinanceInitiativeDocumentsSentToSOPUForClearance { get; set; }
+
+        public bool? PrivateFinanceInitiativeCleared { get; set; }
+
+        public bool? PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder { get; set; }
+
+        public bool? PrivateFinanceInitiativeSignedByAllStakeholders { get; set; }
+
+        public bool? PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder { get; set; }
     }
 }

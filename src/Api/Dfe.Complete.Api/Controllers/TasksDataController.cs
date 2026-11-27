@@ -327,7 +327,7 @@ namespace Dfe.Complete.Api.Controllers
         }
 
         /// <summary>
-        /// Update the private finance initiative task for conversion project.
+        /// Update the private finance initiative task for conversion or transfer project.
         /// </summary>
         /// <param name="request">The update command.</param>
         /// <param name="cancellationToken">The cancellation token.</param>

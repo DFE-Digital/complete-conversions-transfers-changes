@@ -8748,7 +8748,7 @@ namespace Dfe.Complete.Client
         }
 
         /// <summary>
-        /// Update the private finance initiative task for conversion project.
+        /// Update the private finance initiative task for conversion or transfer project.
         /// </summary>
         /// <param name="request">The update command.</param>
         /// <returns>Private finance initiative task updated successfully.</returns>
@@ -8760,7 +8760,7 @@ namespace Dfe.Complete.Client
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
-        /// Update the private finance initiative task for conversion project.
+        /// Update the private finance initiative task for conversion or transfer project.
         /// </summary>
         /// <param name="request">The update command.</param>
         /// <returns>Private finance initiative task updated successfully.</returns>

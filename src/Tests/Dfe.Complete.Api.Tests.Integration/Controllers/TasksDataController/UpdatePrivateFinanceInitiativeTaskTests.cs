@@ -36,6 +36,7 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
             var command = new UpdatePrivateFinanceInitiativeTaskCommand
             {
                 TaskDataId = new TaskDataId { Value = taskData.Id.Value },
+                ProjectType = ProjectType.Conversion,
                 NotApplicable = false,
                 SupplementaryFundingAgreementPfiClausesInserted = true,
                 MasterFundingAgreementPfiClausesInserted = true,
@@ -86,6 +87,7 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
             var command = new UpdatePrivateFinanceInitiativeTaskCommand
             {
                 TaskDataId = new TaskDataId { Value = taskData.Id.Value },
+                ProjectType = ProjectType.Conversion,
                 NotApplicable = true,
                 SupplementaryFundingAgreementPfiClausesInserted = true,
                 MasterFundingAgreementPfiClausesInserted = true,
@@ -114,6 +116,57 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
         }
 
         [Theory]
+        [CustomAutoData(
+            typeof(CustomWebApplicationDbContextFactoryCustomization),
+            typeof(TransferTaskDataCustomization))]
+        public async Task UpdatePrivateFinanceInitiativeTaskAsync_ShouldUpdate_TransferTaskData(
+            CustomWebApplicationDbContextFactory<Program> factory,
+            ITasksDataClient tasksDataClient,
+            IFixture fixture)
+        {
+            // Arrange
+            factory.TestClaims = [new Claim(ClaimTypes.Role, ApiRoles.ReadRole), new Claim(ClaimTypes.Role, ApiRoles.UpdateRole), new Claim(ClaimTypes.Role, ApiRoles.WriteRole)];
+
+            var dbContext = factory.GetDbContext<CompleteContext>();
+
+            var taskData = fixture.Create<TransferTasksData>();
+            dbContext.TransferTasksData.Add(taskData);
+
+            await dbContext.SaveChangesAsync();
+
+            var command = new UpdatePrivateFinanceInitiativeTaskCommand
+            {
+                TaskDataId = new TaskDataId { Value = taskData.Id.Value },
+                ProjectType = ProjectType.Transfer,
+                NotApplicable = false,
+                SupplementaryFundingAgreementPfiClausesInserted = true,
+                MasterFundingAgreementPfiClausesInserted = true,
+                Received = true,
+                Cleared = true,
+                DraftSaved = true,
+                SignedByAllStakeHolders = true,
+                DocumentsSentToSOPUForClearance = true,
+                FinalVersionSavedInSharepointFolder = true
+            };
+
+            // Act
+            await tasksDataClient.UpdatePrivateFinanceInitiativeTaskAsync(command, default);
+
+            // Assert
+            dbContext.ChangeTracker.Clear();
+            var existingTaskData = await dbContext.TransferTasksData.SingleOrDefaultAsync(x => x.Id == taskData.Id);
+            Assert.NotNull(existingTaskData);
+            Assert.False(existingTaskData.PrivateFinanceInitiativeNotApplicable);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeReceived);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeCleared);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeSignedByAllStakeholders);
+            Assert.True(existingTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder);
+        }
+
+        [Theory]
         [CustomAutoData(typeof(CustomWebApplicationDbContextFactoryCustomization))]
         public async Task UpdatePrivateFinanceInitiativeTaskAsync_ShouldFail_WhenTaskDataIdNotMatched(
             CustomWebApplicationDbContextFactory<Program> factory,
@@ -124,7 +177,8 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
 
             var command = new UpdatePrivateFinanceInitiativeTaskCommand
             {
-                TaskDataId = new TaskDataId { Value = Guid.NewGuid() }
+                TaskDataId = new TaskDataId { Value = Guid.NewGuid() },
+                ProjectType = ProjectType.Conversion
             };
 
             // Act + Assert

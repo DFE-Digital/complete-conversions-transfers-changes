@@ -51,6 +51,9 @@ namespace Dfe.Complete.Pages.Projects.TaskList.Tasks.PrivateFinanceInitiativeTas
         [BindProperty]
         public Guid? TasksDataId { get; set; }
 
+        [BindProperty]
+        public ProjectType? Type { get; set; }
+
         public override async Task<IActionResult> OnGetAsync()
         {
             await base.OnGetAsync();
@@ -60,18 +63,33 @@ namespace Dfe.Complete.Pages.Projects.TaskList.Tasks.PrivateFinanceInitiativeTas
                 return Redirect(RouteConstants.ErrorPage);
             }
 
+            Type = Project.Type;
             TasksDataId = Project.TasksDataId?.Value;
 
-            NotApplicable = ConversionTaskData.PrivateFinanceInitiativeNotApplicable;
-            SupplementaryFundingAgreementPfiClausesInserted = ConversionTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted;
-            MasterFundingAgreementPfiClausesInserted = ConversionTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted;
-
-            Received = ConversionTaskData.PrivateFinanceInitiativeReceived;
-            DocumentsSentToSOPUForClearance = ConversionTaskData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance;
-            Cleared = ConversionTaskData.PrivateFinanceInitiativeCleared;
-            DraftSaved = ConversionTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder;
-            SignedByAllStakeHolders = ConversionTaskData.PrivateFinanceInitiativeSignedByAllStakeholders;
-            FinalVersionSavedInSharepointFolder = ConversionTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder;
+            if (Project.Type == ProjectType.Transfer)
+            {
+                NotApplicable = TransferTaskData.PrivateFinanceInitiativeNotApplicable;
+                SupplementaryFundingAgreementPfiClausesInserted = TransferTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted;
+                MasterFundingAgreementPfiClausesInserted = TransferTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted;
+                Received = TransferTaskData.PrivateFinanceInitiativeReceived;
+                DocumentsSentToSOPUForClearance = TransferTaskData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance;
+                Cleared = TransferTaskData.PrivateFinanceInitiativeCleared;
+                DraftSaved = TransferTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder;
+                SignedByAllStakeHolders = TransferTaskData.PrivateFinanceInitiativeSignedByAllStakeholders;
+                FinalVersionSavedInSharepointFolder = TransferTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder;
+            }
+            else
+            {
+                NotApplicable = ConversionTaskData.PrivateFinanceInitiativeNotApplicable;
+                SupplementaryFundingAgreementPfiClausesInserted = ConversionTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted;
+                MasterFundingAgreementPfiClausesInserted = ConversionTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted;
+                Received = ConversionTaskData.PrivateFinanceInitiativeReceived;
+                DocumentsSentToSOPUForClearance = ConversionTaskData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance;
+                Cleared = ConversionTaskData.PrivateFinanceInitiativeCleared;
+                DraftSaved = ConversionTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder;
+                SignedByAllStakeHolders = ConversionTaskData.PrivateFinanceInitiativeSignedByAllStakeholders;
+                FinalVersionSavedInSharepointFolder = ConversionTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder;
+            }
             
             return Page();
         }
@@ -80,6 +98,7 @@ namespace Dfe.Complete.Pages.Projects.TaskList.Tasks.PrivateFinanceInitiativeTas
         {
             await Sender.Send(new UpdatePrivateFinanceInitiativeTaskCommand(
                 new TaskDataId(TasksDataId.GetValueOrDefault())!,
+                Type,
                 NotApplicable,
                 SupplementaryFundingAgreementPfiClausesInserted,
                 MasterFundingAgreementPfiClausesInserted,
