@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Dfe.Complete.Infrastructure.Migrations
 {
     [DbContext(typeof(CompleteContext))]
-    [Migration("20261127133829_AddPrivateFinanceInitiativeToTransferTaskData")]
-    partial class AddPrivateFinanceInitiativeToTransferTaskData
+    [Migration("20261127133829_AddTransfersPFI")]
+    partial class AddTransfersPFI
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

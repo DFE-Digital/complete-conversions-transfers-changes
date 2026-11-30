@@ -5,7 +5,7 @@
 namespace Dfe.Complete.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class AddPrivateFinanceInitiativeToTransferTaskData : Migration
+    public partial class AddTransfersPFI : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

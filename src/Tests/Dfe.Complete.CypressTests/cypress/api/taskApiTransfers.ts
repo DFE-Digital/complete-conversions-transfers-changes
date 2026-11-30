@@ -1,4 +1,4 @@
-import { TaskApi, TaskDataId } from "cypress/api/taskApi";
+import { ProjectType, TaskApi, TaskDataId } from "cypress/api/taskApi";
 
 interface UpdateAcademyAndTrustFinancialInformationTaskRequest {
     taskDataId: TaskDataId;
@@ -96,6 +96,20 @@ interface UpdateRequestNewURNAndRecordForAcademyTaskRequest {
     give?: boolean;
 }
 
+interface UpdatePrivateFinanceInitiativeTaskRequest {
+    taskDataId: TaskDataId;
+    projectType: ProjectType;
+    notApplicable?: boolean | null;
+    supplementaryFundingAgreementPfiClausesInserted?: boolean | null;
+    masterFundingAgreementPfiClausesInserted?: boolean | null;
+    received?: boolean | null;
+    documentsSentToSOPUForClearance?: boolean | null;
+    cleared?: boolean | null;
+    draftSaved?: boolean | null;
+    signedByAllStakeHolders?: boolean | null;
+    finalVersionSavedInSharepointFolder?: boolean | null;
+}
+
 class TaskApiTransfers extends TaskApi {
     public updateAcademyAndTrustFinancialInformationTask(
         requestBody: UpdateAcademyAndTrustFinancialInformationTaskRequest,
@@ -149,6 +163,10 @@ class TaskApiTransfers extends TaskApi {
 
     public updateRequestNewURNAndRecordForAcademyTask(requestBody: UpdateRequestNewURNAndRecordForAcademyTaskRequest) {
         return this.taskDataBaseRequest<void>("RequestNewURNAndRecordForAcademy", requestBody);
+    }
+
+    public updatePrivateFinanceInitiativeTask(requestBody: UpdatePrivateFinanceInitiativeTaskRequest) {
+        return this.taskDataBaseRequest<void>("PrivateFinanceInitiative", requestBody);
     }
 }
 

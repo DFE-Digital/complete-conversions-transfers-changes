@@ -327,6 +327,54 @@ class TaskHelperTransfers extends TaskHelper {
         }
     }
 
+    updatePrivateFinanceInitiative(taskDataId: string, status: TaskStatus) {
+        const defaultBody = {
+            taskDataId: { value: taskDataId },
+            projectType: ProjectType.Transfer,
+            notApplicable: null,
+            supplementaryFundingAgreementPfiClausesInserted: null,
+            masterFundingAgreementPfiClausesInserted: null,
+            received: null,
+            documentsSentToSOPUForClearance: null,
+            cleared: null,
+            draftSaved: null,
+            signedByAllStakeHolders: null,
+            finalVersionSavedInSharepointFolder: null,
+        };
+
+        switch (status) {
+            case "notApplicable":
+                return taskApiTransfers.updatePrivateFinanceInitiativeTask({
+                    ...defaultBody,
+                    notApplicable: true,
+                });
+
+            case "inProgress":
+                return taskApiTransfers.updatePrivateFinanceInitiativeTask({
+                    ...defaultBody,
+                    supplementaryFundingAgreementPfiClausesInserted: true,
+                });
+
+            case "completed":
+                return taskApiTransfers.updatePrivateFinanceInitiativeTask({
+                    taskDataId: { value: taskDataId },
+                    projectType: ProjectType.Transfer,
+                    notApplicable: false,
+                    supplementaryFundingAgreementPfiClausesInserted: true,
+                    masterFundingAgreementPfiClausesInserted: true,
+                    received: true,
+                    documentsSentToSOPUForClearance: true,
+                    cleared: true,
+                    draftSaved: true,
+                    signedByAllStakeHolders: true,
+                    finalVersionSavedInSharepointFolder: true,
+                });
+
+            default:
+                return taskApiTransfers.updatePrivateFinanceInitiativeTask(defaultBody);
+        }
+    }
+
     updateRequestNewURNAndRecordForAcademy(taskDataId: string, projectType: ProjectType, status: TaskStatus) {
         const defaultBody = {
             taskDataId: { value: taskDataId },
