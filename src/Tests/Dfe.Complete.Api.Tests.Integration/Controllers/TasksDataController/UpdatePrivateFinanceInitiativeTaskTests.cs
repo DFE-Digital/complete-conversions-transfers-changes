@@ -14,6 +14,22 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
 {
     public class UpdatePrivateFinanceInitiativeTaskTests
     {
+        private static UpdatePrivateFinanceInitiativeTaskCommand CreateCompletedCommand(TaskDataId taskDataId, ProjectType projectType) =>
+            new()
+            {
+                TaskDataId = new TaskDataId { Value = taskDataId.Value },
+                ProjectType = projectType,
+                NotApplicable = false,
+                SupplementaryFundingAgreementPfiClausesInserted = true,
+                MasterFundingAgreementPfiClausesInserted = true,
+                Received = true,
+                Cleared = true,
+                DraftSaved = true,
+                SignedByAllStakeHolders = true,
+                DocumentsSentToSOPUForClearance = true,
+                FinalVersionSavedInSharepointFolder = true
+            };
+
         [Theory]
         [CustomAutoData(
             typeof(CustomWebApplicationDbContextFactoryCustomization),
@@ -33,20 +49,10 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
 
             await dbContext.SaveChangesAsync();
 
-            var command = new UpdatePrivateFinanceInitiativeTaskCommand
-            {
-                TaskDataId = new TaskDataId { Value = taskData.Id.Value },
-                ProjectType = ProjectType.Conversion,
-                NotApplicable = false,
-                SupplementaryFundingAgreementPfiClausesInserted = true,
-                MasterFundingAgreementPfiClausesInserted = true,
-                Received = true,
-                Cleared = true,
-                DraftSaved = true,
-                SignedByAllStakeHolders = true,
-                DocumentsSentToSOPUForClearance = true,
-                FinalVersionSavedInSharepointFolder = true
-            };
+            var command = CreateCompletedCommand(
+                new TaskDataId { Value = taskData.Id.Value }, 
+                ProjectType.Conversion
+            );
 
             // Act
             await tasksDataClient.UpdatePrivateFinanceInitiativeTaskAsync(command, default);
@@ -54,15 +60,7 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
             // Assert
             dbContext.ChangeTracker.Clear();
             var existingTaskData = await dbContext.ConversionTasksData.SingleOrDefaultAsync(x => x.Id == taskData.Id);
-            Assert.NotNull(existingTaskData);
-            Assert.False(existingTaskData.PrivateFinanceInitiativeNotApplicable);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeReceived);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeCleared);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeSignedByAllStakeholders);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder);
+            PrivateFinanceInitiativeTaskDataAssertions.AssertAllFieldsCompleted(existingTaskData!);
         }
 
         [Theory]
@@ -104,15 +102,7 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
             // Assert
             dbContext.ChangeTracker.Clear();
             var existingTaskData = await dbContext.ConversionTasksData.SingleOrDefaultAsync(x => x.Id == taskData.Id);
-            Assert.NotNull(existingTaskData);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeNotApplicable);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeReceived);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeCleared);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeSignedByAllStakeholders);
-            Assert.Null(existingTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder);
+            PrivateFinanceInitiativeTaskDataAssertions.AssertFieldsClearedWhenNotApplicable(existingTaskData!);
         }
 
         [Theory]
@@ -134,20 +124,10 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
 
             await dbContext.SaveChangesAsync();
 
-            var command = new UpdatePrivateFinanceInitiativeTaskCommand
-            {
-                TaskDataId = new TaskDataId { Value = taskData.Id.Value },
-                ProjectType = ProjectType.Transfer,
-                NotApplicable = false,
-                SupplementaryFundingAgreementPfiClausesInserted = true,
-                MasterFundingAgreementPfiClausesInserted = true,
-                Received = true,
-                Cleared = true,
-                DraftSaved = true,
-                SignedByAllStakeHolders = true,
-                DocumentsSentToSOPUForClearance = true,
-                FinalVersionSavedInSharepointFolder = true
-            };
+            var command = CreateCompletedCommand(
+                new TaskDataId { Value = taskData.Id.Value },
+                ProjectType.Transfer
+            );
 
             // Act
             await tasksDataClient.UpdatePrivateFinanceInitiativeTaskAsync(command, default);
@@ -155,15 +135,7 @@ namespace Dfe.Complete.Api.Tests.Integration.Controllers.TasksDataController
             // Assert
             dbContext.ChangeTracker.Clear();
             var existingTaskData = await dbContext.TransferTasksData.SingleOrDefaultAsync(x => x.Id == taskData.Id);
-            Assert.NotNull(existingTaskData);
-            Assert.False(existingTaskData.PrivateFinanceInitiativeNotApplicable);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeReceived);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeCleared);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeSignedByAllStakeholders);
-            Assert.True(existingTaskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder);
+            PrivateFinanceInitiativeTaskDataAssertions.AssertAllFieldsCompleted(existingTaskData!);
         }
 
         [Theory]

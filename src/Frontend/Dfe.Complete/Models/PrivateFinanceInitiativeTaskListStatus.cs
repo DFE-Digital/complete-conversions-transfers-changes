@@ -1,17 +1,22 @@
+using Dfe.Complete.Domain.Entities;
+
 namespace Dfe.Complete.Models
 {
     public static class PrivateFinanceInitiativeTaskListStatus
     {
-        public static TaskListStatus Calculate(
-            bool? notApplicable,
-            bool? supplementaryFundingAgreementPfiClausesInserted,
-            bool? masterFundingAgreementPfiClausesInserted,
-            bool? received,
-            bool? cleared,
-            bool? draftSavedInTrustSharepointFolder,
-            bool? signedByAllStakeholders,
-            bool? finalVersionSavedInSharepointFolder)
+        public static TaskListStatus Calculate(IPrivateFinanceInitiativeTaskData taskData)
         {
+            var notApplicable = taskData.PrivateFinanceInitiativeNotApplicable;
+            var supplementaryFundingAgreementPfiClausesInserted =
+                taskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted;
+            var masterFundingAgreementPfiClausesInserted =
+                taskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted;
+            var received = taskData.PrivateFinanceInitiativeReceived;
+            var cleared = taskData.PrivateFinanceInitiativeCleared;
+            var draftSavedInTrustSharepointFolder = taskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder;
+            var signedByAllStakeholders = taskData.PrivateFinanceInitiativeSignedByAllStakeholders;
+            var finalVersionSavedInSharepointFolder = taskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder;
+
             if ((notApplicable is null or false) &&
                 !supplementaryFundingAgreementPfiClausesInserted.HasValue &&
                 !masterFundingAgreementPfiClausesInserted.HasValue &&

@@ -1,8 +1,9 @@
-﻿using Dfe.Complete.Domain.ValueObjects;
+﻿using Dfe.Complete.Domain.Entities;
+using Dfe.Complete.Domain.ValueObjects;
 
 namespace Dfe.Complete.Application.Projects.Models
 {
-    public class TransferTaskDataDto
+    public class TransferTaskDataDto : IPrivateFinanceInitiativeTaskData
     {
         public required TaskDataId Id { get; set; }
 

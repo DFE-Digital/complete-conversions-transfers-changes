@@ -54,7 +54,7 @@ namespace Dfe.Complete.Application.Projects.Commands.TaskData
                 cancellationToken)
                 ?? throw new NotFoundException($"Conversion task data {taskDataId} not found.");
 
-            SetData(request, tasksData);
+            PrivateFinanceInitiativeTaskDataUpdater.Apply(request, tasksData);
 
             await taskDataWriteRepository.UpdateConversionAsync(tasksData, DateTime.UtcNow, cancellationToken);
         }
@@ -69,69 +69,9 @@ namespace Dfe.Complete.Application.Projects.Commands.TaskData
                 cancellationToken)
                 ?? throw new NotFoundException($"Transfer task data {taskDataId} not found.");
 
-            SetData(request, tasksData);
+            PrivateFinanceInitiativeTaskDataUpdater.Apply(request, tasksData);
 
             await taskDataWriteRepository.UpdateTransferAsync(tasksData, DateTime.UtcNow, cancellationToken);
-        }
-
-        private static void SetData(UpdatePrivateFinanceInitiativeTaskCommand request, ConversionTasksData tasksData)
-        {
-            var notApplicableSelected = request.NotApplicable == true;
-
-            tasksData.PrivateFinanceInitiativeNotApplicable = request.NotApplicable;
-
-            if (notApplicableSelected)
-            {
-                tasksData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted = null;
-                tasksData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted = null;
-                tasksData.PrivateFinanceInitiativeReceived = null;
-                tasksData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance = null;
-                tasksData.PrivateFinanceInitiativeCleared = null;
-                tasksData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder = null;
-                tasksData.PrivateFinanceInitiativeSignedByAllStakeholders = null;
-                tasksData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder = null;
-            }
-            else
-            {
-                tasksData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted = request.SupplementaryFundingAgreementPfiClausesInserted;
-                tasksData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted = request.MasterFundingAgreementPfiClausesInserted;
-                tasksData.PrivateFinanceInitiativeReceived = request.Received;
-                tasksData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance = request.DocumentsSentToSOPUForClearance;
-                tasksData.PrivateFinanceInitiativeCleared = request.Cleared;
-                tasksData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder = request.DraftSaved;
-                tasksData.PrivateFinanceInitiativeSignedByAllStakeholders = request.SignedByAllStakeHolders;
-                tasksData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder = request.FinalVersionSavedInSharepointFolder;
-            }
-        }
-
-        private static void SetData(UpdatePrivateFinanceInitiativeTaskCommand request, TransferTasksData tasksData)
-        {
-            var notApplicableSelected = request.NotApplicable == true;
-
-            tasksData.PrivateFinanceInitiativeNotApplicable = request.NotApplicable;
-
-            if (notApplicableSelected)
-            {
-                tasksData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted = null;
-                tasksData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted = null;
-                tasksData.PrivateFinanceInitiativeReceived = null;
-                tasksData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance = null;
-                tasksData.PrivateFinanceInitiativeCleared = null;
-                tasksData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder = null;
-                tasksData.PrivateFinanceInitiativeSignedByAllStakeholders = null;
-                tasksData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder = null;
-            }
-            else
-            {
-                tasksData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted = request.SupplementaryFundingAgreementPfiClausesInserted;
-                tasksData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted = request.MasterFundingAgreementPfiClausesInserted;
-                tasksData.PrivateFinanceInitiativeReceived = request.Received;
-                tasksData.PrivateFinanceInitiativeDocumentsSentToSOPUForClearance = request.DocumentsSentToSOPUForClearance;
-                tasksData.PrivateFinanceInitiativeCleared = request.Cleared;
-                tasksData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder = request.DraftSaved;
-                tasksData.PrivateFinanceInitiativeSignedByAllStakeholders = request.SignedByAllStakeHolders;
-                tasksData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder = request.FinalVersionSavedInSharepointFolder;
-            }
         }
     }
 }
