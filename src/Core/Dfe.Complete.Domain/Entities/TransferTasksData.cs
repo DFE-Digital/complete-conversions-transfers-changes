@@ -3,7 +3,7 @@ using Dfe.Complete.Domain.ValueObjects;
 
 namespace Dfe.Complete.Domain.Entities;
 
-public class TransferTasksData : BaseAggregateRoot, IEntity<TaskDataId>
+public class TransferTasksData : BaseAggregateRoot, IEntity<TaskDataId>, IPrivateFinanceInitiativeTaskData
 {
     public TaskDataId Id { get; set; }
 
