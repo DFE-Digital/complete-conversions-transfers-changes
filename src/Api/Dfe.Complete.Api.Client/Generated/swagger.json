@@ -3189,7 +3189,7 @@
         "tags": [
           "TasksData"
         ],
-        "summary": "Update the private finance initiative task for conversion project.",
+        "summary": "Update the private finance initiative task for conversion or transfer project.",
         "operationId": "TasksData_UpdatePrivateFinanceInitiativeTask",
         "requestBody": {
           "x-name": "request",
@@ -8843,6 +8843,42 @@
           "commercialTransferAgreementQuestionsChecked": {
             "type": "boolean",
             "nullable": true
+          },
+          "privateFinanceInitiativeNotApplicable": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeMasterFundingAgreementPfiClausesInserted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeReceived": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeDocumentsSentToSOPUForClearance": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeCleared": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeDraftSavedInTrustSharepointFolder": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeSignedByAllStakeholders": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "privateFinanceInitiativeFinalVersionSavedInSharepointFolder": {
+            "type": "boolean",
+            "nullable": true
           }
         }
       },
@@ -10004,6 +10040,14 @@
         "properties": {
           "taskDataId": {
             "$ref": "#/components/schemas/TaskDataId"
+          },
+          "projectType": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProjectType"
+              }
+            ]
           },
           "notApplicable": {
             "type": "boolean",

@@ -1,9 +1,10 @@
+using Dfe.Complete.Domain.Entities;
 using Dfe.Complete.Domain.Enums;
 using Dfe.Complete.Domain.ValueObjects;
 
 namespace Dfe.Complete.Application.Projects.Models
 {
-    public class ConversionTaskDataDto
+    public class ConversionTaskDataDto : IPrivateFinanceInitiativeTaskData
     {
         public required TaskDataId Id { get; set; }
 

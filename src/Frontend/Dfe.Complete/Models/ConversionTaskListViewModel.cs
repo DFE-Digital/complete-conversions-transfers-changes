@@ -87,7 +87,7 @@ namespace Dfe.Complete.Models
                 ConfirmMainContact = ConfirmMainContactTaskStatus(project),
                 ConfirmProposedCapacityOfTheAcademy = ConfirmProposedCapacityOfTheAcademyTaskStatus(taskData),
                 LAConfirmsPayrollDeadline = LAConfirmsPayrollDeadlineTaskStatus(taskData),
-                PrivateFinanceInitiative = PrivateFinanceInitiativeTaskStatus(taskData),
+                PrivateFinanceInitiative = PrivateFinanceInitiativeTaskListStatus.Calculate(taskData),
                 LandQuestionnaire = LandQuestionnaireTaskStatus(taskData),
                 SupplementalFundingAgreement = SupplementalFundingAgreementTaskStatus(taskData),
                 MasterFundingAgreement = MasterFundingAgreementTaskStatus(taskData),
@@ -566,39 +566,6 @@ namespace Dfe.Complete.Models
                 return TaskListStatus.NotStarted;
             return taskData.LAPayrollDeadline.HasValue
                 ? TaskListStatus.Completed : TaskListStatus.InProgress;
-        }
-
-        private static TaskListStatus PrivateFinanceInitiativeTaskStatus(ConversionTaskDataDto taskData)
-        {
-            if ((taskData.PrivateFinanceInitiativeNotApplicable is null or false) &&
-                !taskData.PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted.HasValue &&
-                !taskData.PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted.HasValue &&
-                (taskData.PrivateFinanceInitiativeReceived is null or false) &&
-                (taskData.PrivateFinanceInitiativeCleared is null or false) &&
-                (taskData.PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder is null or false) &&
-                (taskData.PrivateFinanceInitiativeSignedByAllStakeholders is null or false) &&
-                (taskData.PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder is null or false))
-            {
-                return TaskListStatus.NotStarted;
-            }
-
-            if (taskData.PrivateFinanceInitiativeNotApplicable == true)
-            {
-                return TaskListStatus.NotApplicable;
-            }
-
-            return taskData is
-            {
-                PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted: true or false,
-                PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted: true or false,
-                PrivateFinanceInitiativeReceived: true, 
-                PrivateFinanceInitiativeCleared: true,
-                PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder: true,
-                PrivateFinanceInitiativeSignedByAllStakeholders: true,
-                PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder: true
-            }
-                ? TaskListStatus.Completed
-                : TaskListStatus.InProgress;
         }
 
         private static TaskListStatus ConfirmMainContactTaskStatus(ProjectDto project)

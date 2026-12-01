@@ -66,7 +66,8 @@
                 new("Deed of termination for the master funding agreement", taskLinkBuilder.Build("deed_of_termination_for_the_master_funding_agreement"), transferTaskList.DeedOfTerminationForTheMasterFundingAgreement, 9),
                 new("Deed of termination for the church supplemental agreement", taskLinkBuilder.Build("deed_termination_church_agreement"), transferTaskList.DeedOfTerminationForChurchSupplementalAreement, 10),
                 new("Commercial transfer agreement", taskLinkBuilder.Build("commercial_transfer_agreement"), transferTaskList.CommercialTransferAgreement, 11),
-                new("Closure or transfer declaration", taskLinkBuilder.Build("closure_or_transfer_declaration"), transferTaskList.ClosureOrTransferDeclaration, 12)
+                new(NoteTaskIdentifier.PrivateFinanceInitiative.ToDisplayDescription(), taskLinkBuilder.Build("private_finance_initiative"), transferTaskList.PrivateFinanceInitiative, 12),
+                new("Closure or transfer declaration", taskLinkBuilder.Build("closure_or_transfer_declaration"), transferTaskList.ClosureOrTransferDeclaration, 13)
             };
 
             return legalDocumentsTasks.OrderBy(x => x.DisplayOrder).ToList();

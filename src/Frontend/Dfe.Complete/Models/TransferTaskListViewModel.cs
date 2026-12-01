@@ -26,6 +26,7 @@ namespace Dfe.Complete.Models
         public TaskListStatus DeedOfTerminationForTheMasterFundingAgreement { get; set; }
         public TaskListStatus DeedOfTerminationForChurchSupplementalAreement { get; set; }
         public TaskListStatus CommercialTransferAgreement { get; set; }
+        public TaskListStatus PrivateFinanceInitiative { get; set; }
         public TaskListStatus ClosureOrTransferDeclaration { get; set; }
         public TaskListStatus ConfirmBankDetailsChangingForGeneralAnnualGrantPayment { get; set; }
         public TaskListStatus ConfirmIncomingTrustHasCompletedAllActions { get; set; }
@@ -59,6 +60,7 @@ namespace Dfe.Complete.Models
                 DeedOfTerminationForTheMasterFundingAgreement = DeedOfTerminationForTheMasterFundingAgreementTaskStatus(taskData),
                 DeedOfTerminationForChurchSupplementalAreement = DeedOfTerminationForChurchSupplementalAreementTaskStatus(taskData),
                 CommercialTransferAgreement = CommercialTransferAgreementTaskStatus(taskData),
+                PrivateFinanceInitiative = PrivateFinanceInitiativeTaskListStatus.Calculate(taskData),
                 ClosureOrTransferDeclaration = ClosureOrTransferDeclarationTaskStatus(taskData),
                 ConfirmBankDetailsChangingForGeneralAnnualGrantPayment = ConfirmBankDetailsChangingForGeneralAnnualGrantPaymentTaskStatus(taskData),
                 ConfirmIncomingTrustHasCompletedAllActions = ConfirmIncomingTrustHasCompletedAllActionsTaskStatus(taskData),

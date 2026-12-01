@@ -2045,6 +2045,42 @@ namespace Dfe.Complete.Infrastructure.Migrations
                         .HasDefaultValue(false)
                         .HasColumnName("outgoing_trust_to_close");
 
+                    b.Property<bool?>("PrivateFinanceInitiativeCleared")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_cleared");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeDocumentsSentToSOPUForClearance")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_documents_sent_to_sopu_for_clearance");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeDraftSavedInTrustSharepointFolder")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_draft_saved_in_trust_sharepoint_folder");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeFinalVersionSavedInSharepointFolder")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_final_version_saved_in_sharepoint_folder");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeMasterFundingAgreementPfiClausesInserted")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_master_funding_agreement_pfi_clauses_inserted");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeNotApplicable")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_not_applicable");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeReceived")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_received");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeSignedByAllStakeholders")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_signed_by_all_stakeholders");
+
+                    b.Property<bool?>("PrivateFinanceInitiativeSupplementaryFundingAgreementPfiClausesInserted")
+                        .HasColumnType("bit")
+                        .HasColumnName("private_finance_initiative_supplementary_funding_agreement_pfi_clauses_inserted");
+
                     b.Property<bool?>("RedactAndSendDocumentsRedact")
                         .HasColumnType("bit")
                         .HasColumnName("redact_and_send_documents_redact");
