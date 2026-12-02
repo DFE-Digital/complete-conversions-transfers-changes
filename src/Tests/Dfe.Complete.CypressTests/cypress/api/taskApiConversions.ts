@@ -153,6 +153,7 @@ interface UpdateTrustModificationOrderTaskRequest {
 
 interface UpdatePrivateFinanceInitiativeTaskRequest {
     taskDataId: TaskDataId;
+    projectType: ProjectType;
     notApplicable?: boolean | null;
     supplementaryFundingAgreementPfiClausesInserted?: boolean | null;
     masterFundingAgreementPfiClausesInserted?: boolean | null;
@@ -160,7 +161,7 @@ interface UpdatePrivateFinanceInitiativeTaskRequest {
     documentsSentToSOPUForClearance?: boolean | null;
     cleared?: boolean | null;
     draftSaved?: boolean | null;
-    signedByAllStakeholders?: boolean | null;
+    signedByAllStakeHolders?: boolean | null;
     finalVersionSavedInSharepointFolder?: boolean | null;
 }
 

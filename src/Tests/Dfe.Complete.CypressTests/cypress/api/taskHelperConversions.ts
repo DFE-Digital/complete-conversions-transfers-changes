@@ -551,6 +551,7 @@ class TaskHelperConversions extends TaskHelper {
     updatePrivateFinanceInitiative(taskDataId: string, status: TaskStatus) {
         const defaultBody = {
             taskDataId: { value: taskDataId },
+            projectType: ProjectType.Conversion,
             notApplicable: null,
             supplementaryFundingAgreementPfiClausesInserted: null,
             masterFundingAgreementPfiClausesInserted: null,
@@ -558,7 +559,7 @@ class TaskHelperConversions extends TaskHelper {
             documentsSentToSOPUForClearance: null,
             cleared: null,
             draftSaved: null,
-            signedByAllStakeholders: null,
+            signedByAllStakeHolders: null,
             finalVersionSavedInSharepointFolder: null,
         };
 
@@ -578,6 +579,7 @@ class TaskHelperConversions extends TaskHelper {
             case "completed":
                 return taskApiConversions.updatePrivateFinanceInitiativeTask({
                     taskDataId: { value: taskDataId },
+                    projectType: ProjectType.Conversion,
                     notApplicable: false,
                     supplementaryFundingAgreementPfiClausesInserted: true,
                     masterFundingAgreementPfiClausesInserted: true,
@@ -585,8 +587,8 @@ class TaskHelperConversions extends TaskHelper {
                     documentsSentToSOPUForClearance: true,
                     cleared: true,
                     draftSaved: true,
-                    signedByAllStakeholders: true,
-                    finalVersionSavedInSharepointFolder: true
+                    signedByAllStakeHolders: true,
+                    finalVersionSavedInSharepointFolder: true,
                 });
 
             default:
