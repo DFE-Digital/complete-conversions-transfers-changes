@@ -18,12 +18,17 @@ Security in case of vulnerabilities.
 
 ### Added
 - [292852](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=292852) - Add significant change creation endpoint in the API
-- [315399](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315399) - Add PFI section to Transfer type applications
 - [315153](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315153) - Remove contact section on project handover
 
 See the [full commit history](https://github.com/DFE-Digital/complete-conversions-transfers-changes/compare/production-2026-08-21.1687...main) for everything awaiting release
 
 ---
+
+## [2.0.3](https://github.com/DFE-Digital/complete-conversions-transfers-changes/releases/tag/production-2026-12-08.1205) - 2026-12-08
+
+### Changed
+  - [315399](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315399) - Add PFI section to Transfer type applications
+
 
 ## [2.0.2](https://github.com/DFE-Digital/complete-conversions-transfers-changes/releases/tag/production-2026-08-21.1687) - 2026-08-21
 
