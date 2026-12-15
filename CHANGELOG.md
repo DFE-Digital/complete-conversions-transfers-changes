@@ -18,7 +18,8 @@ Security in case of vulnerabilities.
 
 ### Added
 - [292852](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=292852) - Add significant change creation endpoint in the API
-  
+- [315160](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315160) - Add deep-link to respective Prepare project from overview pages
+
 See the [full commit history](https://github.com/DFE-Digital/complete-conversions-transfers-changes/compare/production-2026-08-21.1687...main) for everything awaiting release
 
 ---
@@ -28,6 +29,7 @@ See the [full commit history](https://github.com/DFE-Digital/complete-conversion
 ### Changed
   - [315399](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315399) - Add PFI section to Transfer type applications
 
+---
 
 ## [2.0.2](https://github.com/DFE-Digital/complete-conversions-transfers-changes/releases/tag/production-2026-08-21.1687) - 2026-08-21
 
@@ -36,6 +38,7 @@ See the [full commit history](https://github.com/DFE-Digital/complete-conversion
  - [292850](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/292850) - Update db seeder to include entries for new entity significant change project
 
 ---
+
 ## [2.0.1](https://github.com/DFE-Digital/complete-conversions-transfers-changes/releases/tag/production-2026-07-30.1678) - 2026-07-30
 
 ### Changed
