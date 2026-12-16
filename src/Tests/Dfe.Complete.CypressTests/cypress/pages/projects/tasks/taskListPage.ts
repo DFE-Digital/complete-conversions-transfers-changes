@@ -48,6 +48,23 @@ class TaskListPage extends basePage {
         this.hasValidationBannerWith(description, outstandingTasks);
     }
 
+    public hasPrepareProjectLink(expectedHrefSuffix: string) {
+        cy.contains("dt", "Prepare project")
+            .next("dd")
+            .find("a")
+            .should("have.attr", "target", "_blank")
+            .should("have.attr", "rel", "noopener noreferrer")
+            .shouldHaveText("View in Prepare (opens in new tab)")
+            .invoke("attr", "href")
+            .should("match", new RegExp(`${expectedHrefSuffix}$`));
+        return this;
+    }
+
+    public doesNotHavePrepareProjectLink() {
+        cy.contains("dt", "Prepare project").should("not.exist");
+        return this;
+    }
+
     private hasTaskStatus(taskName: string, status: string) {
         cy.contains(taskName).parents("li.app-task-list__item").find("strong").shouldHaveText(status);
         return this;

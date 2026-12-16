@@ -117,21 +117,19 @@ else if (!@Model.UserHasEditAccess())
                     </dd>
                 }
             </div>
-            @if (Model.Project.PrepareId.HasValue)
+            @{
+                var prepareProjectUrl = Model.Project.GetPrepareProjectUrl(Configuration["Prepare:BaseUrl"]);
+            }
+            @if (prepareProjectUrl is not null)
             {
-                var preparePath = Model.Project.Type == ProjectType.Transfer
-                    ? $"transfers/project/{Model.Project.PrepareId}"
-                    : $"task-list/{Model.Project.PrepareId}";
-
                 <div class="govuk-summary-list__row">
                     <dt class="govuk-summary-list__key">Prepare project</dt>
                     <dd class="govuk-summary-list__value">
-                        <external-link href="@Configuration["Prepare:BaseUrl"]/@preparePath">View in Prepare</external-link>
+                        <external-link href="@prepareProjectUrl">View in Prepare</external-link>
                     </dd>
                 </div>
             }
         </dl>
-
     </div>
 </div>
 

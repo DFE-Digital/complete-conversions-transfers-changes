@@ -79,6 +79,11 @@ describe("Complete transfer projects tests", () => {
         yourProjects.goToNextPageUntilFieldIsVisible(completableSchoolName);
     });
 
+    it("should show a link to view the project in Prepare, pointing at the transfer project, regardless of project completion status", () => {
+        cy.visit(`projects/${noTasksCompletedProjectId}/tasks`);
+        taskListPage.hasPrepareProjectLink(`transfers/project/${noTasksCompletedProject.prepareId}`);
+    });
+
     it("should not be able to complete a MAT project with all tasks completed but no incoming trust UKPRN", () => {
         cy.visit(`projects/${allTasksCompleteNoUKPRNProjectId}/tasks`);
         taskListPage

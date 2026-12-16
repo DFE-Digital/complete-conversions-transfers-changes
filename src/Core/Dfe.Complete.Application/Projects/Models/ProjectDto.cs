@@ -103,5 +103,16 @@ namespace Dfe.Complete.Application.Projects.Models
 
         public LocalAuthorityId? LocalAuthorityId { get; set; }
 
+        public string? GetPrepareProjectUrl(string? prepareBaseUrl)
+        {
+            if (!PrepareId.HasValue)
+                return null;
+
+            var preparePath = Type == ProjectType.Transfer
+                ? $"transfers/project/{PrepareId}"
+                : $"task-list/{PrepareId}";
+
+            return $"{prepareBaseUrl}/{preparePath}";
+        }
     }
 }
