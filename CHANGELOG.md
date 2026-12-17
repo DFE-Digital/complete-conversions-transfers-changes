@@ -19,6 +19,7 @@ Security in case of vulnerabilities.
 ### Added
 - [292852](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=292852) - Add significant change creation endpoint in the API
 - [315160](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=315160) - Add deep-link to respective Prepare project from overview pages
+- [316860](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=316860) - Deep link from Prepare to Complete holding page on Conversion/Transfer handover
 
 See the [full commit history](https://github.com/DFE-Digital/complete-conversions-transfers-changes/compare/production-2026-08-21.1687...main) for everything awaiting release
 
