@@ -1,0 +1,61 @@
+@page "/project-handover/{prepareId:int}"
+@using Dfe.Complete.Constants
+@model Dfe.Complete.Pages.ProjectHandover.IndexModel
+@{
+    ViewData["Title"] = Model.HasTimedOut ? "Project setup taking longer than usual" : "Setting up project";
+}
+
+@section Head {
+    <meta http-equiv="refresh" content="@Model.RefreshIntervalSeconds;url=@Model.RefreshUrl">
+}
+
+<div class="govuk-grid-column-two-thirds govuk-!-padding-1">
+    @if (!Model.HasTimedOut)
+    {
+        <h1 class="govuk-heading-l" id="project-handover-heading">
+            We’re setting up this project in
+            Complete
+        </h1>
+        <p class="govuk-body">
+            This usually takes less than a minute.
+        </p>
+        <p class="govuk-body">
+            This page should update automatically. 
+            <br/>
+            When the project is ready, you’ll go straight to the handover check.
+        </p>
+        <a href="@Model.RefreshUrl" class="govuk-button" id="refresh-now-link">Refresh now</a>
+        <h2 class="govuk-heading-m">
+            If you do not want to wait
+        </h2>
+        <p class="govuk-body">
+            You can hand over this project later from the Handover tab in Complete.
+        </p>
+        <p class="govuk-body">
+            Your Prepare tab is still open if you need it.
+        </p>
+        <p class="govuk-body">
+            <a href="@RouteConstants.ProjectsHandover" class="govuk-link" id="handover-list-link">Go to projects to hand over</a>
+        </p>
+    }
+    else
+    {
+        <h1 class="govuk-heading-l" id="project-handover-heading">This project is taking longer than usual to set up</h1>
+        <p class="govuk-body">
+            Your decision has been recorded in Prepare. You do not need to record it again.
+        </p>
+        <p class="govuk-body">
+            Try again in a few minutes. If it’s still not ready, you can hand over this project later from the Handover tab in Complete.
+        </p>
+        <p class="govuk-body">
+            Your Prepare tab is still open if you need it.
+        </p>
+        <a href="@Model.RefreshUrl" class="govuk-button" id="refresh-now-link">Refresh now</a>
+        <p class="govuk-body">
+            <a href="@RouteConstants.ProjectsHandover" class="govuk-link" id="handover-list-link">Go to projects to hand over</a>
+        </p>
+        <p class="govuk-body">
+            If the project has not appeared in Complete after an hour, contact service support.
+        </p>
+    }
+</div>
