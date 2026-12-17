@@ -73,6 +73,11 @@ describe("Complete conversion projects tests", () => {
         yourProjects.goToNextPageUntilFieldIsVisible(completableSchoolName);
     });
 
+    it("should show a link to view the project in Prepare, pointing at the conversion task list, regardless of project completion status", () => {
+        cy.visit(`projects/${noTasksCompletedProjectId}/tasks`);
+        taskListPage.hasPrepareProjectLink(`task-list/${noTasksCompletedProject.prepareId}`);
+    });
+
     it("should not be able to complete a project with some tasks completed", () => {
         cy.visit(`projects/${someTasksCompletedProjectId}/tasks`);
         taskListPage
