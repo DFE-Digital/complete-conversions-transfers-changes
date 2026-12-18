@@ -8,7 +8,6 @@ using Microsoft.Extensions.Options;
 
 namespace Dfe.Complete.Pages.ProjectHandover
 {
-    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class IndexModel(ISender sender, IOptions<ProjectHandoverOptions> options, ILogger<IndexModel> logger) : PageModel
     {
         private readonly ProjectHandoverOptions _options = options.Value;

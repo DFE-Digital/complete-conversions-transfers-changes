@@ -128,26 +128,7 @@ public class IndexModelTests
 
         Assert.Equal($"/project-handover/42?startedAt={startedAt}", model.RefreshUrl);
     }
-
-    [Theory]
-    [CustomAutoData(typeof(DateOnlyCustomization), typeof(IgnoreVirtualMembersCustomisation))]
-    public async Task OnGetAsync_ShouldSetNoStoreCacheHeaders_SoBackNavigationCannotServeAStalePage(
-        [Frozen] ISender sender,
-        [Frozen] ILogger<IndexModel> logger)
-    {
-        sender.Send(Arg.Any<GetProjectByPrepareIdQuery>(), Arg.Any<CancellationToken>())
-            .Returns(Result<ProjectId?>.Success(null));
-
-        var model = CreateModel(sender, logger);
-
-        await model.OnGetAsync(prepareId: 42, startedAt: null, CancellationToken.None);
-
-        var headers = model.HttpContext.Response.Headers;
-        Assert.Contains("no-store", headers["Cache-Control"].ToString());
-        Assert.Equal("no-cache", headers["Pragma"].ToString());
-        Assert.Equal("0", headers["Expires"].ToString());
-    }
-
+    
     [Theory]
     [CustomAutoData(typeof(DateOnlyCustomization), typeof(IgnoreVirtualMembersCustomisation))]
     public async Task OnGetAsync_ShouldNotThrowAndShouldContinueWaiting_WhenLookupFails(
