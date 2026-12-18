@@ -166,5 +166,8 @@
 
         // Error Page
         public const string ErrorPage = "/error";
+
+        // Project handover (from Prepare)
+        public const string ProjectHandover = "/project-handover/{0}";
     }
 }
