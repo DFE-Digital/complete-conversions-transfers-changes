@@ -5,10 +5,6 @@
     ViewData["Title"] = Model.HasTimedOut ? "Project setup taking longer than usual" : "Setting up project";
 }
 
-@section Head {
-    <meta http-equiv="refresh" content="@Model.RefreshIntervalSeconds;url=@Model.RefreshUrl">
-}
-
 <div class="govuk-grid-column-two-thirds govuk-!-padding-1">
     @if (!Model.HasTimedOut)
     {

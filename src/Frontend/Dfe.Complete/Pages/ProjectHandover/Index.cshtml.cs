@@ -35,7 +35,8 @@ namespace Dfe.Complete.Pages.ProjectHandover
             var elapsedSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - startedAtUnixSeconds;
             HasTimedOut = elapsedSeconds >= _options.TimeoutThresholdSeconds;
             RefreshUrl = $"{string.Format(RouteConstants.ProjectHandover, prepareId)}?startedAt={startedAtUnixSeconds}";
-            
+            Response.Headers.Append("Refresh", $"{RefreshIntervalSeconds};url={RefreshUrl}");
+
             return Page();
         }
     }
